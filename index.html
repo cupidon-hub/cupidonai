@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cupidonbet.ai — Signals & Insights</title>
+  <meta name="description" content="Private access to market, sports, and lottery insights. Invite-only.">
+  <link rel="icon" href="/logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { brand:'#FFD400', brandBlue:'#0B5FFF' }}}}
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100">
+  <header class="sticky top-0 bg-slate-900/80 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="Cupidonbet.ai" class="h-9 w-9 rounded shadow object-cover">
+        <span class="font-bold tracking-wide">CUPIDONBET AI</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-slate-200">
+        <a href="#features" class="hover:underline">Features</a>
+        <a href="#how" class="hover:underline">How it works</a>
+        <a href="#legal" class="hover:underline">Legal</a>
+        <button onclick="openGate()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-brandBlue text-white">Enter</button>
+      </nav>
+      <button class="md:hidden px-3 py-1.5 rounded bg-brandBlue text-white" onclick="openGate()">Enter</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+        <div class="relative z-10">
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+            Signals that matter.<br/>
+            <span class="text-brand">Unusual markets</span> & <span class="text-brand">sports edges</span>.
+          </h1>
+          <p class="mt-5 text-lg text-slate-300">
+            Cupidonbet.ai helps you spot unusual trading activity, keep tabs on sports leans, and generate lottery quick picks — fast.
+            Access is <b>invite-only</b>.
+          </p>
+          <div class="mt-6 flex gap-3">
+            <button onclick="openGate()" class="px-5 py-3 rounded-xl bg-brandBlue text-white">Enter with invite</button>
+            <a href="#features" class="px-5 py-3 rounded-xl border border-slate-700">See features</a>
+          </div>
+        </div>
+        <div class="relative">
+          <img src="hero.png" alt="Cupidonbet fist hero" class="w-full max-w-md mx-auto rounded-2xl shadow-lg object-cover">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="bg-slate-900 border-y border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-3 gap-8">
+        <div class="p-6 rounded-2xl border border-slate-800 bg-slate-950/60">
+          <h3 class="font-bold text-lg">Unusual Trading Alerts</h3>
+          <p class="text-slate-300 mt-2">Volume spikes, gap moves, options skew. Filter the noise.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-800 bg-slate-950/60">
+          <h3 class="font-bold text-lg">Sports Insight Feed</h3>
+          <p class="text-slate-300 mt-2">Simple leans and context. Multi-league roadmap.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-800 bg-slate-950/60">
+          <h3 class="font-bold text-lg">Lottery Quick Picks</h3>
+          <p class="text-slate-300 mt-2">Generate and save Powerball & Mega Millions combos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10">
+        <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60">
+          <h3 class="font-bold text-lg">How it works (MVP)</h3>
+          <ol class="list-decimal ml-5 mt-2 text-slate-300 space-y-2">
+            <li>Enter with your invite (no codes shown publicly).</li>
+            <li>See a clean dashboard for alerts, picks, and lottery.</li>
+            <li>APIs and automation get wired in next.</li>
+          </ol>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-800 bg-slate-900/60">
+          <h3 class="font-bold text-lg">Owner Control</h3>
+          <ul class="list-disc ml-5 mt-2 text-slate-300 space-y-2">
+            <li>Master code for owner.</li>
+            <li>Guest codes managed via Vercel environment vars (not visible in code).</li>
+            <li>Change codes anytime without editing files.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="legal" class="bg-slate-900">
+      <div class="max-w-6xl mx-auto px-4 py-12 text-sm text-slate-400">
+        <h3 class="font-semibold">Legal & Disclaimer</h3>
+        <p class="mt-2">For information, research, and entertainment purposes only. Not financial advice or a solicitation to place wagers or trades. Markets, sports, and lottery involve risk.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-10">
+    <div class="max-w-6xl mx-auto px-4 flex items-center justify-between text-sm text-slate-400">
+      <p>&copy; <span id="y"></span> Cupidonbet.ai</p>
+      <a href="/dashboard.html" class="hover:underline">Dashboard</a>
+    </div>
+  </footer>
+
+  <!-- Access Gate Modal -->
+  <div id="gate" class="fixed inset-0 hidden items-center justify-center bg-black/60 p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-3">
+      <h3 class="text-lg font-semibold">Enter with invite</h3>
+      <p class="text-sm text-slate-300">Access is restricted. Enter your invite code.</p>
+      <input id="code" class="w-full border border-slate-700 bg-slate-950 text-slate-100 rounded p-2" placeholder="Invite code"/>
+      <div class="flex gap-2">
+        <button onclick="checkCode()" class="px-4 py-2 rounded bg-brandBlue text-white">Enter</button>
+        <button onclick="closeGate()" class="px-4 py-2 rounded border border-slate-700">Cancel</button>
+      </div>
+      <p id="msg" class="text-sm text-red-400"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+</body>
+</html>

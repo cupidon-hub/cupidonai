@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Cupidonbet.ai</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { brand:'#FFD400', brandBlue:'#0B5FFF' }}}}
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100">
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" class="h-9 w-9 rounded shadow object-cover" alt="logo">
+        <h1 class="text-xl font-bold">Cupidonbet.ai</h1>
+      </div>
+      <div class="text-sm" id="roleTag"></div>
+      <a href="index.html" class="text-sm underline">Home</a>
+    </header>
+
+    <section class="mt-6 grid md:grid-cols-3 gap-6">
+      <div class="p-6 bg-slate-900 rounded-2xl border border-slate-800">
+        <h2 class="font-semibold">Unusual Trading Alerts</h2>
+        <p class="text-sm text-slate-300">Demo cards (connect data later).</p>
+        <div id="alerts" class="mt-3 grid gap-3"></div>
+      </div>
+
+      <div class="p-6 bg-slate-900 rounded-2xl border border-slate-800">
+        <h2 class="font-semibold">Sports Picks</h2>
+        <p class="text-sm text-slate-300">Manual inputs for now.</p>
+        <ul id="picks" class="mt-3 space-y-2 text-sm"></ul>
+        <div class="mt-4 flex gap-2">
+          <input id="pickInput" class="border border-slate-700 bg-slate-950 text-slate-100 rounded p-2 flex-1" placeholder="e.g., NYG +3.5 (lean)"/>
+          <button onclick="addPick()" class="px-3 py-2 rounded bg-brandBlue text-white">Add</button>
+        </div>
+      </div>
+
+      <div class="p-6 bg-slate-900 rounded-2xl border border-slate-800">
+        <h2 class="font-semibold">Lottery Quick Picks</h2>
+        <p class="text-sm text-slate-300">Generate & save combos (local to your device).</p>
+        <div class="mt-3 space-y-3">
+          <div class="border border-slate-800 rounded p-3">
+            <div class="font-semibold">Powerball</div>
+            <div class="text-sm text-slate-300">5 numbers 1–69 + PB 1–26</div>
+            <button onclick="genPowerball()" class="mt-2 px-3 py-1.5 rounded bg-black text-white">Generate</button>
+            <div id="pbOut" class="mt-2 text-brand font-semibold"></div>
+          </div>
+          <div class="border border-slate-800 rounded p-3">
+            <div class="font-semibold">Mega Millions</div>
+            <div class="text-sm text-slate-300">5 numbers 1–70 + MB 1–25</div>
+            <button onclick="genMega()" class="mt-2 px-3 py-1.5 rounded bg-black text-white">Generate</button>
+            <div id="mmOut" class="mt-2 text-brand font-semibold"></div>
+          </div>
+          <div>
+            <button onclick="saveLottery()" class="px-3 py-2 rounded bg-brandBlue text-white">Save Above Picks</button>
+          </div>
+          <ul id="lotteryList" class="mt-2 text-sm space-y-2"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Load demo alerts
+    const demo = [
+      { t:'ABC', note:'20x avg volume', time:'10:12' },
+      { t:'XYZ', note:'Calls 8:1 Put/Call', time:'11:03' },
+      { t:'QWE', note:'Gap +7% open', time:'12:47' },
+    ];
+    document.getElementById('alerts').innerHTML = demo.map(d => (
+      `<div class="p-3 rounded border border-slate-800 bg-slate-950"><b>${d.t}</b> — ${d.note} <span class="text-slate-400">(${d.time})</span></div>`
+    )).join('');
+
+    // Picks storage
+    const picksKey = 'cupidon_picks';
+    const picks = JSON.parse(localStorage.getItem(picksKey) || '[]');
+    const renderPicks = () => {
+      document.getElementById('picks').innerHTML = picks.map((p,i)=>
+        `<li class="flex items-center justify-between bg-slate-950 p-2 rounded border border-slate-800">
+          <span>${p}</span>
+          <button onclick="delPick(${i})" class="text-red-400">remove</button>
+        </li>`
+      ).join('');
+    };
+    renderPicks();
+    window.addPick = () => {
+      const v = document.getElementById('pickInput').value.trim();
+      if(!v) return;
+      picks.push(v); localStorage.setItem(picksKey, JSON.stringify(picks));
+      document.getElementById('pickInput').value=''; renderPicks();
+    };
+    window.delPick = (i) => {
+      picks.splice(i,1); localStorage.setItem(picksKey, JSON.stringify(picks)); renderPicks();
+    };
+
+    // Lottery helpers
+    const lotKey = 'cupidon_lottery';
+    const saved = JSON.parse(localStorage.getItem(lotKey) || '[]');
+    const renderLot = () => {
+      document.getElementById('lotteryList').innerHTML = saved.map((s,i)=>
+        `<li class="bg-slate-950 border border-slate-800 rounded p-2 flex items-center justify-between">
+           <span>${s}</span>
+           <button onclick="delLot(${i})" class="text-red-400">remove</button>
+         </li>`
+      ).join('');
+    }; renderLot();
+
+    window.genPowerball = () => {
+      const nums = [...Array(69).keys()].map(n=>n+1);
+      const pick = []; while (pick.length<5){ const i = Math.floor(Math.random()*nums.length); pick.push(nums.splice(i,1)[0]); }
+      pick.sort((a,b)=>a-b);
+      const pb = Math.floor(Math.random()*26)+1;
+      document.getElementById('pbOut').textContent = `${pick.join(' - ')}  |  PB ${pb}`;
+    };
+    window.genMega = () => {
+      const nums = [...Array(70).keys()].map(n=>n+1);
+      const pick = []; while (pick.length<5){ const i = Math.floor(Math.random()*nums.length); pick.push(nums.splice(i,1)[0]); }
+      pick.sort((a,b)=>a-b);
+      const mb = Math.floor(Math.random()*25)+1;
+      document.getElementById('mmOut').textContent = `${pick.join(' - ')}  |  MB ${mb}`;
+    };
+    window.saveLottery = () => {
+      const a = document.getElementById('pbOut').textContent.trim();
+      const b = document.getElementById('mmOut').textContent.trim();
+      if(a) saved.push(`Powerball: ${a}`);
+      if(b) saved.push(`Mega: ${b}`);
+      localStorage.setItem(lotKey, JSON.stringify(saved)); renderLot();
+    };
+    window.delLot = (i) => {
+      saved.splice(i,1); localStorage.setItem(lotKey, JSON.stringify(saved)); renderLot();
+    };
+  </script>
+</body>
+</html>
